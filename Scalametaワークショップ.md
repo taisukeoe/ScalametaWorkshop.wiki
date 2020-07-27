@@ -37,7 +37,7 @@ Scala標準ライブラリの知識は前提としますが、ScalametaやASTに
 ## プロジェクト構成
 
 - `src/main/scala/` ... みなさんが編集するソースコードです。
-- `src/main/test/stepN/` ... それぞれのステップ(N=1..4) 用のテストです。編集する必要はないはずですが、必要に応じて参照してください。
+- `src/test/scala/stepN/` ... それぞれのステップ(N=1..4) 用のテストです。編集する必要はないはずですが、必要に応じて参照してください。
 - `input/` および `output/` ... step5で実行するScalafix ruleの書き換えテストで利用するソースです。編集する必要はないはずですが、必要に応じて参照してください。
 
 ## Scalameta の基本
@@ -52,8 +52,6 @@ Scalametaは、Scalaのソースコードを解析し木構造に変換にした
 import scala.meta._
 """hello("taro")""".parse[Stat].get.structure
 ```
-
-"""hello　"taro"""".parse[Stat].get.structure
 
 `Term.Apply(Term.Name("hello"), List(Lit.String("taro")))`
 
